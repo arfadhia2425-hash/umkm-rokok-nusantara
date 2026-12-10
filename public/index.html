@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Rokok — UMKM Rokok &amp; Tembakau Nusantara</title>
+  <meta name="description" content="Website resmi UMKM Toko Rokok: racikan rokok kretek tangan, kretek mesin, dan tembakau linting Nusantara dengan dukungan database Neon PostgreSQL." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Peringatan Batas Usia (Modal) -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+    <div class="age-gate__card">
+      <span class="badge badge--warning">Khusus Dewasa 21+</span>
+      <h2 id="age-gate-title">Verifikasi Usia Pengunjung</h2>
+      <p>
+        Produk pada situs UMKM <strong>Toko Rokok</strong> adalah produk tembakau yang hanya ditujukan bagi konsumen berusia <strong>21 tahun ke atas</strong>.
+      </p>
+      <p class="age-gate__warn">
+        Peringatan: Merokok membahayakan kesehatan.
+      </p>
+      <div class="age-gate__actions">
+        <button type="button" id="confirm-age-btn" class="btn btn--primary">Saya Berusia 21+ Tahun</button>
+        <a href="https://kemkes.go.id" class="btn btn--ghost" rel="noopener noreferrer">Keluar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigasi -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda Toko Rokok">
+        <span class="brand__mark" aria-hidden="true">TR</span>
+        <span class="brand__text">
+          <strong>Toko Rokok</strong>
+          <small>UMKM Tembakau Kudus</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Katalog Produk</a>
+        <a href="#tentang">Tentang UMKM</a>
+        <a href="#pesan">Pemesanan</a>
+      </nav>
+
+      <div class="header-status">
+        <span id="db-status-pill" class="status-pill status-pill--checking" title="Status koneksi database Neon">
+          Memeriksa DB...
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Warisan Pengrajin Lokal • Sejak 2016</span>
+          <h1>Cita Rasa Kretek Nusantara, Racikan Tangan Pengrajin UMKM</h1>
+          <p class="hero-lead">
+            Diproses dari daun tembakau Temanggung pilihan dan cengkeh asli Nusantara dengan racikan saus rempah tradisional untuk karakter rasa yang mantap dan berkelas.
+          </p>
+          <div class="hero-actions">
+            <a href="#produk" class="btn btn--primary">Lihat Katalog Produk</a>
+            <a href="#pesan" class="btn btn--outline">Buat Pesanan</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Bahan Baku</dt>
+              <dd>100% Lokal</dd>
+            </div>
+            <div>
+              <dt>Varian</dt>
+              <dd>SKT, SKM &amp; Linting</dd>
+            </div>
+            <div>
+              <dt>Distribusi</dt>
+              <dd>Grosir &amp; Eceran</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="pack-showcase">
+            <div class="pack-card pack-card--back">
+              <span class="pack-card__tag">SKM 16</span>
+              <strong>Filter Emas</strong>
+            </div>
+            <div class="pack-card pack-card--front">
+              <div class="pack-card__ribbon">EDISI NUSANTARA</div>
+              <div class="pack-card__emblem">TR</div>
+              <h3>Toko Rokok Klasik</h3>
+              <p>12 Batang • Sigaret Kretek Tangan</p>
+              <div class="pack-card__footer">KUDUS • JAWA TENGAH</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section id="produk" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Produk Unggulan</span>
+            <h2>Katalog Rokok &amp; Tembakau</h2>
+            <p>Pilih varian sigaret kretek atau tembakau linting sesuai selera Anda. Stok diperbarui langsung dari database Neon PostgreSQL.</p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Filter kategori produk">
+            <button type="button" class="filter-btn is-active" data-category="Semua">Semua</button>
+            <button type="button" class="filter-btn" data-category="SKT">SKT (Tangan)</button>
+            <button type="button" class="filter-btn" data-category="SKM">SKM (Mesin)</button>
+            <button type="button" class="filter-btn" data-category="Tembakau Linting">Tembakau Linting</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid" aria-live="polite">
+          <!-- Kartu produk dirender melalui app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang UMKM -->
+    <section id="tentang" class="section section--tinted">
+      <div class="container">
+        <div class="section-head section-head--stacked">
+          <span class="eyebrow">Proses Produksi</span>
+          <h2>Dari Petani Tembakau Hingga Kemasan Rapi</h2>
+          <p>Kami bekerja sama langsung dengan petani tembakau dan pelinting lokal di Kudus untuk menjaga mutu serta membuka lapangan kerja bagi warga sekitar.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <span class="process-card__num">01</span>
+            <h3>Seleksi Daun &amp; Cengkeh</h3>
+            <p>Daun tembakau kering matahari disortir manual bersama bunga cengkeh pilihan berkadar minyak atsiri tinggi.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__num">02</span>
+            <h3>Peracikan Saus Rempah</h3>
+            <p>Racikan madu, kapulaga, dan kayu manis diramu bertahap agar menghasilkan aroma hangat tanpa terasa menusuk.</p>
+          </article>
+          <article class="process-card">
+            <span class="process-card__num">03</span>
+            <h3>Pelintingan &amp; Kontrol Mutu</h3>
+            <p>Setiap batang SKT dilinting menggunakan alat tradisional kayu, ditimbang, lalu dikemas rapat menjaga kesegaran rasa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pemesanan & Riwayat Pesanan -->
+    <section id="pesan" class="section">
+      <div class="container order-layout">
+        <div class="order-form-box">
+          <span class="eyebrow">Formulir Pemesanan</span>
+          <h2>Pesan Langsung dari UMKM</h2>
+          <p class="order-intro">Isi data pemesanan di bawah ini. Pesanan akan tersimpan ke tabel <code>orders</code> &amp; <code>order_items</code> di database Neon.</p>
+
+          <form id="order-form" class="order-form" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="customer_name">Nama Lengkap / Toko</label>
+                <input type="text" id="customer_name" name="customer_name" placeholder="Contoh: Budi Santoso" required />
+              </div>
+              <div class="form-field">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="0812xxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="product_id">Pilih Produk</label>
+                <select id="product_id" name="product_id" required>
+                  <option value="">-- Pilih Produk --</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="quantity">Jumlah (Bungkus / Pouch)</label>
+                <input type="number" id="quantity" name="quantity" min="1" max="500" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="address">Alamat Pengiriman</label>
+              <textarea id="address" name="address" rows="3" placeholder="Jalan, kecamatan, kabupaten/kota, kode pos" required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="notes">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="notes" name="notes" placeholder="Contoh: Kemas kardus untuk pengiriman luar kota" />
+            </div>
+
+            <div class="order-summary">
+              <span>Estimasi Total Pembayaran</span>
+              <strong id="order-total">Rp 0</strong>
+            </div>
+
+            <button type="submit" id="submit-order-btn" class="btn btn--primary btn--full">
+              Kirim Pesanan
+            </button>
+
+            <div id="order-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="recent-orders-box" aria-labelledby="recent-orders-heading">
+          <div class="recent-orders-box__head">
+            <div>
+              <span class="eyebrow">Log Transaksi</span>
+              <h3 id="recent-orders-heading">Pesanan Terbaru</h3>
+            </div>
+            <button type="button" id="refresh-orders-btn" class="btn btn--small">Muat Ulang</button>
+          </div>
+          <div id="recent-orders-list" class="recent-orders-list">
+            <p class="muted-text">Memuat daftar pesanan...</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Peringatan Pemerintah & Footer -->
+  <footer class="site-footer">
+    <div class="warning-strip">
+      <div class="container">
+        <strong>PERINGATAN:</strong> Merokok dapat menyebabkan kanker, serangan jantung, impotensi, dan gangguan kehamilan serta janin. Produk ini dilarang dijual kepada atau dibeli oleh individu di bawah usia 21 tahun.
+      </div>
+    </div>
+
+    <div class="container footer-grid">
+      <div>
+        <h4>UMKM Toko Rokok</h4>
+        <p>Jl. winong No. 48, Kota tangerang, banten 15151</p>
+        <p>Jam Operasional: Senin – Sabtu, 08.00 – 17.00 WIB</p>
+      </div>
+      <div>
+        <h4>Kontak Resmi</h4>
+        <p>Arfadhia Fakhri Pratama</p>
+        <p>241011700419</p>
+      </div>
+      <div>
+        <h4>Arsitektur Sistem</h4>
+        <p>Frontend: HTML5 &amp; CSS3</p>
+        <p>Database: Neon Serverless PostgreSQL</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <small>&copy; 2026 UMKM Toko Rokok. Seluruh hak cipta dilindungi.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

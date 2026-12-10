@@ -1,0 +1,15 @@
+{
+  "name": "umkm-rokok-nusantara",
+  "version": "1.0.0",
+  "description": "Website UMKM Rokok Lestari Kretek (HTML + CSS) dengan database Neon Serverless PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node database/init-db.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
